@@ -1,0 +1,10 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: eprosima/vulcanexus:jazzy-base@sha256:97e57c4a044c42fbffb4e646011d23f6ce513bb6e176a3b9130e597590ff492d
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci.sh

@@ -1,0 +1,27 @@
+# The demo manifest's audio section accepts type, stamp_source, and chunk_samples.
+# Set the sample_rate, channels, and alsa_device in the launch or node parameters.
+# The role's encoding specifies the PCM format. Its rate_hz counts messages per second.
+# At 16 kHz mono, 1600 samples make a 100 ms chunk.
+learning_mode: seedo
+storage_id: mcap
+compression: zstd_fast
+roles:
+  color:
+    topic: /camera/camera/color/image_raw
+    type: sensor_msgs/msg/Image
+    rate_hz: 30
+    qos: best_effort
+  audio:
+    topic: /audio
+    type: audio_common_msgs/msg/AudioDataStamped
+    rate_hz: 10
+    encoding: pcm_s16le
+clock:
+  use_sim_time: false
+  time_authority: header_stamp
+  master_clock: color
+frames: {}
+audio:
+  type: audio_common_msgs/msg/AudioDataStamped
+  stamp_source: capture
+  chunk_samples: 1600

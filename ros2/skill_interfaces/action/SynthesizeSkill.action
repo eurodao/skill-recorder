@@ -1,0 +1,13 @@
+string demo_folder
+---
+bool success
+string skill_id
+string version
+string draft_uri
+string skillspec_json
+string needs_attention_json
+string job_outcome
+string message
+---
+string job_state
+string message

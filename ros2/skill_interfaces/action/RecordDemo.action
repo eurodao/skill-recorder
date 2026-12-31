@@ -1,0 +1,17 @@
+string demo_id
+string product_model_id
+string board_brand
+string board_model
+string operator_id
+string task_hint
+float32 duration_s
+---
+string demo_id
+string demo_folder
+int64 duration_ms
+string status
+string message
+---
+string state
+float32 elapsed_s
+string message
